@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav>
+    <span>🏥 Healthcare Bot</span>
+    <div><a href="{% url 'dashboard' %}">Home</a> <a href="{% url 'logout' %}">Logout</a></div>
+</nav>
+<div class="container">
+    <h2 style="margin-bottom:15px;">💬 Chat with Healthcare Bot</h2>
+    <div id="chat-box" style="height:400px;overflow-y:auto;border:1px solid #ddd;border-radius:10px;padding:15px;margin-bottom:15px;background:#fafafa;">
+        <div style="background:#e3f2fd;padding:10px;border-radius:8px;margin-bottom:8px;">
+            <b>Bot:</b> Hello! I'm your Healthcare Bot. Describe your symptoms and I'll help you.
+        </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+        <input type="text" id="user-input" placeholder="Type your symptoms..." style="flex:1;" onkeypress="if(event.key==='Enter') sendMsg()">
+        <button class="btn" onclick="sendMsg()">Send</button>
+    </div>
+</div>
+<script>
+function sendMsg() {
+    const input = document.getElementById('user-input');
+    const chatBox = document.getElementById('chat-box');
+    const msg = input.value.trim();
+    if (!msg) return;
+    chatBox.innerHTML += `<div style="text-align:right;margin-bottom:8px;"><span style="background:#1a73e8;color:#fff;padding:8px 14px;border-radius:8px;">${msg}</span></div>`;
+    input.value = '';
+    fetch('/bot-response/', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','X-CSRFToken':'{{ csrf_token }}'},
+        body: JSON.stringify({message: msg})
+    }).then(r=>r.json()).then(data=>{
+        chatBox.innerHTML += `<div style="background:#e3f2fd;padding:10px;border-radius:8px;margin-bottom:8px;"><b>Bot:</b> ${data.reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
+</script>
+{% endblock %}

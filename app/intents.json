@@ -1,0 +1,52 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hello", "hi", "hey", "good morning", "good evening", "howdy", "greetings", "what's up"],
+      "responses": ["Hello! I'm your Healthcare Bot. How can I help you today?"],
+      "keywords": ["hello", "hi", "hey"]
+    },
+    {
+      "tag": "fever",
+      "patterns": ["i have fever", "i had fever", "fever", "high temperature", "body is hot", "feeling feverish", "i got fever", "running a fever", "temperature is high", "feeling hot", "i have a fever", "my body is hot"],
+      "responses": ["Take paracetamol, rest, and drink plenty of fluids. If fever exceeds 103°F, consult a doctor immediately."],
+      "keywords": ["fever", "temperature", "hot"]
+    },
+    {
+      "tag": "headache",
+      "patterns": ["i have headache", "head pain", "migraine", "head hurts", "my head hurts", "headache", "i have a headache", "head is paining", "severe headache"],
+      "responses": ["Rest in a quiet dark room, stay hydrated. You can take ibuprofen. If severe, see a doctor."],
+      "keywords": ["headache", "head", "migraine"]
+    },
+    {
+      "tag": "cold",
+      "patterns": ["i have cold", "runny nose", "sneezing", "sore throat", "i have a cold", "cold and cough", "nose is running", "i am sneezing", "cough and cold"],
+      "responses": ["Drink warm fluids, rest well, and try steam inhalation. See a doctor if it lasts more than 7 days."],
+      "keywords": ["cold", "nose", "sneeze", "throat"]
+    },
+    {
+      "tag": "diabetes",
+      "patterns": ["i have diabetes", "blood sugar high", "sugar level", "diabetic", "my sugar is high", "high blood sugar", "i am diabetic", "sugar problem"],
+      "responses": ["Monitor your blood sugar regularly. Follow a low-carb diet, exercise daily, and take prescribed medication on time."],
+      "keywords": ["diabetes", "sugar", "blood sugar", "insulin"]
+    },
+    {
+      "tag": "cough",
+      "patterns": ["i have cough", "coughing", "dry cough", "wet cough", "i am coughing", "cough problem", "bad cough"],
+      "responses": ["Drink warm water with honey, try steam inhalation. If cough persists more than a week, see a doctor."],
+      "keywords": ["cough", "coughing"]
+    },
+    {
+      "tag": "stomach",
+      "patterns": ["stomach pain", "stomach ache", "belly pain", "abdominal pain", "my stomach hurts", "i have stomach pain", "tummy ache", "gastric pain"],
+      "responses": ["Avoid spicy food, drink plenty of water. If pain is severe or persistent, consult a doctor."],
+      "keywords": ["stomach", "belly", "abdominal", "gastric"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "thanks", "thank you", "ok bye", "that's all"],
+      "responses": ["Take care! Stay healthy. Goodbye!"],
+      "keywords": ["bye", "goodbye", "thanks"]
+    }
+  ]
+}

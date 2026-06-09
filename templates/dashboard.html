@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav>
+    <span>🏥 Healthcare Bot</span>
+    <div>
+        <a href="{% url 'chat' %}">Chat</a>
+        <a href="{% url 'nearby' %}">Find Nearby</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+<div class="container" style="text-align:center;margin-top:60px;">
+    <h2>Welcome, {{ name }}! 👋</h2>
+    <p style="margin:15px 0;color:#666;">What would you like to do today?</p>
+    <a href="{% url 'chat' %}" class="btn" style="margin:10px;">💬 Chat with Bot</a>
+    <a href="{% url 'nearby' %}" class="btn" style="margin:10px;">📍 Find Nearby Doctors</a>
+    <a href="{% url 'profile' %}" class="btn" style="margin:10px;">👤 My Profile</a>
+</div>
+{% endblock %}

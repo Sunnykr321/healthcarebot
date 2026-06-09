@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Healthcare Bot</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+        body { background:#f0f4f8; }
+        nav { background:#1a73e8; color:#fff; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; }
+        nav a { color:#fff; text-decoration:none; margin-left:20px; }
+        .container { max-width:900px; margin:40px auto; padding:20px; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+        .btn { background:#1a73e8; color:#fff; border:none; padding:10px 25px; border-radius:8px; cursor:pointer; font-size:15px; }
+        .btn:hover { background:#1558b0; }
+        input, textarea { width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px; font-size:14px; }
+        .msg-success { color:green; padding:8px; background:#e6ffe6; border-radius:6px; margin:5px 0; }
+        .msg-error   { color:red;   padding:8px; background:#ffe6e6; border-radius:6px; margin:5px 0; }
+    </style>
+</head>
+<body>
+{% block content %}{% endblock %}
+</body>
+</html>

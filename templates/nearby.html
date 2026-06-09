@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav>
+    <span>🏥 Healthcare Bot</span>
+    <div><a href="{% url 'dashboard' %}">Home</a> <a href="{% url 'logout' %}">Logout</a></div>
+</nav>
+<div class="container">
+    <h2 style="margin-bottom:15px;">📍 Find Nearby Healthcare</h2>
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+        <button class="btn" onclick="showResults('doctor')">🩺 Doctors/Clinics</button>
+        <button class="btn" onclick="showResults('hospital')">🏥 Hospitals</button>
+    </div>
+    <div id="results"></div>
+</div>
+<script>
+const data = {
+    doctor: [
+        { name: "Dr. Sharma's Clinic", address: "MG Road, Near City Mall", rating: 4.7, dist: "0.8 km" },
+        { name: "Apollo Clinic", address: "Station Road, Opp. Bus Stand", rating: 4.5, dist: "1.2 km" },
+        { name: "Dr. Verma's Health Centre", address: "Civil Lines, Main Market", rating: 4.3, dist: "1.8 km" },
+        { name: "LifeCare Medical Centre", address: "Gandhi Nagar, Block B", rating: 4.6, dist: "2.1 km" },
+        { name: "Dr. Patel's Clinic", address: "Ashok Nagar, Sector 4", rating: 4.2, dist: "2.5 km" },
+    ],
+    hospital: [
+        { name: "City General Hospital", address: "Hospital Road, Civil Lines", rating: 4.4, dist: "1.5 km" },
+        { name: "Apollo Hospital", address: "NH-30, Bypass Road", rating: 4.8, dist: "2.3 km" },
+        { name: "Patna Medical College Hospital", address: "Ashok Rajpath, Patna", rating: 4.1, dist: "3.0 km" },
+        { name: "Ruban Memorial Hospital", address: "Boring Road, Patna", rating: 4.5, dist: "3.4 km" },
+        { name: "Paras HMRI Hospital", address: "Raja Bazaar, Patna", rating: 4.6, dist: "4.0 km" },
+    ]
+};
+
+function showResults(type) {
+    const places = data[type];
+    let html = `<p style="color:#666;margin-bottom:10px;">📡 Showing nearby ${type === 'doctor' ? 'doctors & clinics' : 'hospitals'} in your area:</p>`;
+    html += '<ul style="list-style:none;">';
+    places.forEach(p => {
+        html += `<li style="padding:14px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+                <b>${p.name}</b><br>
+                <span style="color:#666;font-size:13px;">📍 ${p.address}</span>
+            </div>
+            <div style="text-align:right;">
+                <span style="color:#f4a200;">⭐ ${p.rating}</span><br>
+                <span style="color:#1a73e8;font-size:13px;">${p.dist}</span>
+            </div>
+        </li>`;
+    });
+    html += '</ul>';
+    document.getElementById('results').innerHTML = html;
+}
+</script>
+{% endblock %}
